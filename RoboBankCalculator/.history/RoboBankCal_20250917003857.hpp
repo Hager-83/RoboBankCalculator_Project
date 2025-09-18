@@ -1,0 +1,1 @@
+unsigned int apply_deposit(unsigned int balance, unsigned int amount);

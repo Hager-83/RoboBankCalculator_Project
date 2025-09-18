@@ -1,0 +1,241 @@
+#include <iostream>
+#include "RoboBankCal.hpp"
+//#include <string>
+
+using namespace std;
+
+unsigned int new_balance, balance, amount, fee;
+
+int interest_amount, base, days, day_count_basis;
+int total_amount, principal, years, compounds_per_year;
+float apr;
+char rounding_policy;
+
+int converted_amount;
+string from_currency, to_currency;
+
+int portion;
+float rate; 
+
+bool validate_res;
+
+int catagory ,operatin;
+
+int main()
+{
+    while (true)
+    {
+        cout << "\n\n   Welcome ^^ "<<endl;
+        cout << "Please choose your catagory:  "<<endl;
+        cout << "press [1] for  Balance Operations."<<endl;
+        cout << "press [2] for Interest."<<endl;
+        cout << "press [3] for Currency Conversion."<<endl;
+        cout << "press [4] for Utilities."<<endl;
+        cout << "press [0] for EXIT."<<endl;
+        cin >> catagory;
+
+        if(!catagory)
+        {
+            cout << "Goodbye^^ "<<endl;
+            cout << "--EXIT--"<<endl;
+            break;
+        }
+
+        switch(catagory)
+        {
+            case 1: /* Balance Operations */
+                    cout << "\nBalance Operations."<<endl;
+                    cout << "Please choose operatin:  "<<endl;
+                    cout << "press [1] for Apply_deposit."<<endl;
+                    cout << "press [2] for apply_withdrawal."<<endl;
+                    cout << "press [3] for apply_fee."<<endl;
+                    cin >> operatin;
+                    switch(operatin)
+                    {
+                        case 1:
+                            cout<< "Enter balance in cents: ";
+                            cin >> balance;
+                            cout<< "Enter amount in cents: ";
+                            cin >> amount;
+
+                            new_balance = apply_deposit(balance, amount);
+                        break;
+
+                        case 2:
+                            cout<< "Enter balance in cents: ";
+                            cin >> balance;
+                            cout<< "Enter amount in cents: ";
+                            cin >> amount;
+
+                            new_balance = apply_withdrawal(balance, amount);
+                        break;
+
+                        case 3:
+                            cout<< "Enter balance in cents: ";
+                            cin >> balance;
+                            cout<< "Enter fee: ";
+                            cin >> fee;
+
+                            new_balance = apply_fee(balance, fee);
+                        break;
+                        
+                        default: 
+                            cout << "Invalid operation!\n";
+                        continue;
+                    } // switch --> Balance Operations
+            cout << "---------------------------------\n";
+            cout << "Operation done.\n"<<endl<< "New balance = " << new_balance <<"cents." << endl;
+            cout << "---------------------------------\n";
+            break;
+                
+            case 2: /* Interest */
+                    cout << "\nInterests."<<endl;
+                    cout << "Please choose operatin:  "<<endl;
+                    cout << "press [1] for simple interest."<<endl;
+                    cout << "press [2] for compound amount."<<endl;
+                    cin >> operatin;
+
+                    switch (operatin)
+                    {
+                        case 1:
+                            cout << "Enter principal in cents: ";
+                            cin >> base;
+                            cout << "Enter annual rate ";
+                            cin >> apr;
+                            cout << "Enter days to accure ";
+                            cin >> days;
+                            cout << "Enter day count basis (360 or 365) ";
+                            cin >> day_count_basis;
+                            cout << "Rounding policy\n";
+                            cout << "Press 'U' for Half Up or 'E' for Half Even ";
+                            cin >> rounding_policy;
+
+                            interest_amount = simple_interest(base,apr, days, day_count_basis, rounding_policy);
+
+                            cout << "---------------------------------\n";
+                            cout << "Simple Interest Result: " << interest_amount << " cents\n";
+                            cout << "New Balance (Principal + Interest): " << base + interest_amount << " cents\n";
+                            cout << "---------------------------------\n";
+
+                        break;
+
+                        case 2:
+                            cout << "Enter principal in cents:";
+                            cin >> principal;
+                            cout << "Enter annual rate ";
+                            cin >> apr;
+                            cout << "Enter years ";
+                            cin >> years;
+                            cout << "Enter compounds_per_year ";
+                            cin >> compounds_per_year;
+                            cout << "Rounding policy\n";
+                            cout << "Press 'U' for Half Up or 'E' for Half Even ";
+                            cin >> rounding_policy;
+
+                            total_amount = compound_amount(principal,apr, years, compounds_per_year, rounding_policy);
+
+                            cout << "---------------------------------\n";
+                            cout << "Compound Interest Result (Total Amount): " << total_amount << " cents\n";
+                           cout << "Interest Earned: " << total_amount - principal << " cents\n";
+                            cout << "---------------------------------\n";
+
+                        break;
+                    
+                        default: 
+                            cout << "Invalid operation!\n";
+                        continue;
+                    } // switch --> Interest
+            break;
+
+            case 3:
+                    cout<<"Currency Table: \n"
+                    <<"USD --> 1.0 \n"
+                    <<"EUR --> 0.91\n"
+                    <<"SAR --> 3.75\n"
+                    <<"EGP --> 48.0\n"
+                    <<"JPY --> 147.0\n";   
+                    cout<<"Enter Amount: ";
+                    cin >> amount;                 
+                    cout << "Convert From: ";
+                    cin>> from_currency;
+                    cout<<"to:";
+                    cin>>to_currency;
+                    cout << "Rounding policy\n";
+                    cout << "Press 'U' for Half Up or 'E' for Half Even ";
+                    cin >> rounding_policy;
+
+                    converted_amount = fx_convert(amount, from_currency, to_currency, /* fx_table[5]*/ rounding_policy);
+
+                    cout << amount << " " << from_currency << " = " << converted_amount << " " << to_currency << endl;
+        
+            break;
+
+            case 4: /* Utilities  */
+                    cout << "\nUtilities."<<endl;
+                    cout << "Please choose operatin:  "<<endl;
+                    cout << "press [1] for percent of."<<endl;
+                    cout << "press [2] for validate rate."<<endl;
+                    cout << "press [3] for validate non negative."<<endl;
+                    cin >> operatin;
+                    switch (operatin)
+                    {
+                        case 1:
+                            cout << "Enter amount in cents: ";
+                            cin >> amount;
+                            cout << "Enter Rate ";
+                            cin >> rate;
+                            cout << "Rounding policy\n";
+                            cout << "Press 'U' for Half Up or 'E' for Half Even ";
+                            cin >> rounding_policy;
+
+                            portion = percent_of(amount,rate, rounding_policy);
+                            cout << "Result: " << portion << " cents" << endl;
+
+                        break;
+
+                        case 2:
+                            cout << "Enter Rate ";
+                            cin >> rate;
+
+                            validate_res = validate_rate(rate);
+                            if(validate_res)
+                            {
+                                cout << "Valid rate." << endl;
+                            }
+                            else
+                            {
+                                cout << "Invalid rate!!" << endl;
+                            }
+                        break;
+
+                        case 3:
+                            cout << "Enter amount in cents: ";
+                            cin >> amount;
+
+                            validate_res = validate_non_negative(amount);
+                            if(validate_res)
+                            {
+                                cout << "Valid Amount(+)." << endl;
+                            }
+                            else
+                            {
+                                cout << "Amount(-)!!" << endl;
+                            }
+                        break;
+                    
+                        default: 
+                            cout << "Invalid operation!\n";
+                        continue;
+                    } // switch --> Utilities
+
+
+            break;
+        } // switch 
+        
+    }
+
+    return 0;
+}
+
+
+    
